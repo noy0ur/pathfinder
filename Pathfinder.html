@@ -1,0 +1,108 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Pathfinder · Career compass</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9f8;color:#142f34;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none;padding:0;font-weight:550}header{background:white;border-bottom:1px solid #e2e9e7}nav,main{width:min(1100px,92%);margin:auto}nav,.row,.brand,.tabs,button{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:76px}.brand{font-size:24px;letter-spacing:-1px;font-weight:750}.tabs{height:100%;gap:34px}.tabs button{height:100%;border-bottom:3px solid transparent;padding-top:3px;color:#57676b;font-size:15px}.tabs .active{color:#00786c;border-color:#008777}svg{flex:none}.help{border:1px solid #dce4e1;border-radius:50%;width:37px;height:37px;justify-content:center;font-size:18px}
+main{margin:30px auto 60px}.hero{position:relative;overflow:hidden;border-radius:22px;background:#e1f3ee;padding:35px 40px;isolation:isolate}.hero svg.art{position:absolute;right:0;top:0;height:100%;width:70%;z-index:-1}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4vw,52px);letter-spacing:-2px;line-height:1.18;margin:10px 0}p,small{color:#586b70}.hero p{max-width:450px;color:#38585b;font-size:17px}.tag{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:750;color:#076c61}.panel{background:white;border:1px solid #e1e8e6;border-radius:22px;padding:30px 38px;margin-top:22px;box-shadow:0 5px 18px #17362f05}.meta{font-size:14px;color:#627477}.meta b,.link{color:#007869}.bar{display:flex;gap:6px;margin:12px 0 26px}.bar i{height:6px;flex:1;background:#e9efed;border-radius:6px}.bar .on,.primary{background:#008273;color:white}h2{font-size:29px;letter-spacing:-.9px;margin-bottom:4px;line-height:1.3}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 28px}.choice,.job{border:1.5px solid #dce4e3;border-radius:15px;padding:20px;text-align:left;position:relative;transition:.15s}.choice{align-items:start;flex-direction:column;gap:5px}.choice:hover,.job:hover{border-color:#58aa9d}.choice.sel{background:#f0faf7;border-color:#008273;box-shadow:inset 0 0 0 .5px #008273}.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;margin-bottom:7px}.choice strong,h3{font-size:18px;letter-spacing:-.3px}.choice small,.job small{font-size:14px;font-weight:400}.tick{position:absolute;right:17px;top:17px;border-radius:50%;width:21px;height:21px;border:1.5px solid #d5dfdd;text-align:center;font-size:13px;color:white}.sel .tick{background:#008273;border-color:#008273}.foot{border-top:1px solid #e7edeb;padding-top:22px}.primary,.secondary,input,select{padding:12px 24px;border-radius:11px}.primary:hover{background:#006c61}.primary:disabled{background:#dbe6e3;color:#718480;cursor:default}.secondary,input,select{border:1px solid #d6e2df;background:white}.job button:first-child{display:block;text-align:left;width:90%}.job .save{position:absolute;right:13px;top:20px;color:#008273}.job p,dialog p{margin:10px 0}.job b{color:#007869}dialog{width:min(540px,93%);border:0;border-radius:20px;padding:30px;color:inherit}dialog::backdrop{background:#082b3270}.wrap{flex-wrap:wrap}input{width:100%;margin-top:20px}select{appearance:none;padding-right:42px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M2 3l6 6 6-6' fill='none' stroke='teal' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.tabs{gap:16px}.hero svg.art{width:58%}.hero p{max-width:55%}.panel{padding:24px}}
+@media(max-width:680px){nav{height:auto;flex-wrap:wrap;padding-top:12px}.tabs{order:3;width:100%;justify-content:space-around;height:47px;gap:4px}.tabs button{font-size:14px;gap:5px}.tabs svg{width:16px}main{margin-top:16px}.hero{padding:22px 20px 100px}.hero svg.art{width:100%;height:125px;top:auto;bottom:0;mask-image:linear-gradient(transparent,black 35%)}.hero p{max-width:none;font-size:15px}.panel{padding:19px 16px;margin-top:15px}h2{font-size:23px}.grid{gap:9px;margin:18px 0}.choice{padding:13px}.tick{right:10px;top:12px}.choice strong{font-size:16px}.choice small{font-size:13px}.jobs{grid-template-columns:1fr}.meta{font-size:13px}.primary,.secondary{padding:11px 15px}.foot{flex-wrap:wrap}}
+</style>
+<header><nav><button class=brand onclick="go(0)"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#007e70"/><path fill="white" d="M28 7L21 21 7 29 14 14Z"/><circle cx="17.5" cy="17.5" r="3" fill="#007e70"/></svg>Pathfinder</button><div class=tabs></div><button class=help aria-label="How it works" onclick="help()">?</button></nav></header>
+<main></main><dialog></dialog>
+<script>
+const paths=['M4 5h16v16H4z M8 3v4 M16 3v4 M8 14l3 3 5-6','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M16 8l-3 5-5 3 3-5z','M6 3h12v18l-6-4-6 4z','M12 2a10 10 0 1 0 0 20c5 0-2-6 4-6 8 0 8-14-4-14 M7 10h.5 M11 6.7h.5 M16 8h.5 M6.6 14h.5','M10 3a7 7 0 1 0 .01 0 M15 15l6 6 M7 12v-2 M10 12V7 M13 12V9','M12 21L3 12C-2 5 7 0 12 7c5-7 14-2 9 5z','M2 18l7-7 4 4 9-10 M15 5h7v7','M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5 M12 12v10 M7 5l10 5','M3 5h18v15H3z M3 10h18 M8 10v10','M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z','M12 2a10 10 0 1 0 .01 0 M12 6v6l4 2']
+function icon(i,size=20,fill='none'){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'}
+let seed=89;function rand(){return (seed=seed*16807%2147483647)/2147483647}
+function forest(x,y,n,s,c){return Array.from({length:n},(_,i)=>{let h=(.2+rand())*s;return '<path fill="'+c+'" transform="translate('+(x+i*5)+' '+(y+rand()*16)+') scale('+h+')" d="M0 0l-9 1 4-10-3 1 5-10-2 1 5-16 5 16-2-1 5 10-3-1 5 10z"/>'}).join('')}
+const art=`<svg class="art" viewBox="0 0 770 230" preserveAspectRatio="none"><defs><linearGradient id="fade"><stop stop-color="#e1f3ee"/><stop offset=".45" stop-color="#e1f3ee" stop-opacity="0"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bde7e4"/><stop offset=".74" stop-color="#fff2cf"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<path fill="url(#sky)" d="M0 0h770v230H0z"/><circle cx="466" cy="92" r="55" fill="#ffce7e"/>
+<path fill="#fffbea" opacity=".8" d="M210 80q37-4 64-2 13-15 34-8 33-32 68 3l55 7z M524 50q24-4 40-4 23-18 48-2l41 6z M663 88q34-5 45-5 18-23 38-8l24 4v9z"/>
+<path fill="#94ccc6" d="M0 160L241 93 300 111 365 89 425 125 499 87 538 106 600 74 650 100 730 59 770 80V230H0"/>
+<path fill="#62ada8" d="M0 170L230 112 290 141 354 110 470 155 550 99 617 136 770 87V230H0"/>
+<path fill="#368b89" d="M0 154Q175 91 315 146T570 163L770 102V230H0"/>
+<path stroke="#224e54" stroke-width="2.5" d="M624 102V36"/><path fill="#ed7348" d="M625 36q14-6 27 1t27 1l-10 10 7 12q-12 3-26-2t-25-1z"/>
+<path fill="#196964" d="M283 230Q344 187 437 170C515 156 570 98 624 95Q673 96 770 158V230Z"/>
+<path fill="#419684" d="M306 230Q445 178 516 149T624 95Q584 137 658 163T692 230Z"/>
+<path fill="#ffdc98" d="M623 96Q545 133 598 139C712 153 477 180 584 194Q686 202 699 230H609C593 214 483 214 528 185S668 154 589 144Q531 134 623 96"/>
+${forest(690,154,17,1.4,'#125952')}${forest(268,204,31,1.2,'#155d58')}
+<path fill="#115651" d="M0 157Q266 143 507 230H0 M650 230Q691 168 770 142V230"/>
+${forest(700,206,15,2.7,'#093f41')}${forest(203,221,36,2,'#104c49')}<path fill="#093f41" d="M675 230l95-60v60"/>
+<path stroke="#23565b" fill="none" stroke-width="2" d="M382 40q7-2 12 5 2-6 10-8 M420 30q5 0 8 4 2-5 8-6 M350 53q6 0 9 5 3-5 8-6"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0h770v230H0z"/><path fill="url(#fade)" d="M0 0h770v230H0z"/></svg>`
+const interests=['Creating & designing|Turn ideas into visuals or stories','Solving problems|Find patterns and uncover answers','Helping others|Teach, support or guide people','Leading & influencing|Pitch ideas and bring people together','Building & fixing|Make things work with your hands','Organizing & planning|Bring order to complex projects']
+const Q=[
+['Interests','What do you enjoy doing most?',3,interests],
+['Strengths','What do people rely on you for?',3,['Imagination|I offer a fresh perspective','Analysis|I spot what others miss','Empathy|I listen and build trust','Persuasion|I get people on board','Practical skills|I learn tools and techniques quickly','Precision|I keep track of the details']],
+['Work sample','Which challenge would you take on first?',1,['Design a festival poster','Find out why attendance fell','Coach new volunteers','Pitch to sponsors','Build a stage set','Coordinate the schedule']],
+['Environment','Where would you like to work?',2,['Studio or workshop','Desk or computer','Face to face with people','Outdoors or on site']],
+['Values','What would make work rewarding?',2,['Creative freedom','Deep expertise','Social impact','Ownership of decisions','Visible, tangible results','Clear routines']],
+['Preparation','What training can you take on?',1,['Short courses or self-study|Start with a small commitment','Vocational training|Open to longer practical programs','Degree or further study|Open to all training routes']],
+['Priorities','What should count most in your results?',1,['What I enjoy','Skills I already have','My work environment','What I value','Balance all four']]
+]
+const roles=`Graphic designer|03|05|01|04|0|Redesign a café menu and test whether three people can find a dish faster.
+UX designer|01|02|01|02|0|Sketch two ways to book an appointment and watch a friend try both.
+Video editor|05|04|01|04|0|Cut a minute of footage into a 20-second story with two different moods.
+Copywriter|03|03|1|03|0|Write three headlines for a local business and ask readers what each promises.
+Data analyst|15|15|1|15|0|Chart a week of public weather data and explain one surprising pattern.
+Software developer|14|15|1|14|0|Build a tiny habit tracker and have someone test it.
+Research scientist|14|15|03|12|2|Compare two published studies and sketch a follow-up experiment.
+Civil engineer|41|15|13|24|2|Map a busy street crossing and sketch a safer layout with constraints.
+Teacher|20|23|2|02|2|Teach a ten-minute lesson and check what your learner remembers tomorrow.
+Counselor|21|25|2|12|2|Interview a counselor about the hardest parts of a typical week.
+Community coordinator|23|25|23|23|0|Ask neighbors about a shared need and plan a small volunteer event.
+Nurse|24|25|2|24|2|Interview a nurse about a shift and take an introductory first aid class.
+Sales representative|32|32|12|34|0|Give a two-minute product demo and collect objections.
+Marketing strategist|30|31|12|03|0|Draft a launch campaign for a local shop and choose a success measure.
+Product manager|35|31|12|34|0|Interview three users and justify which feature you would build first.
+Electrician|41|45|03|14|1|Try a virtual circuit simulator and interview an apprentice.
+Carpenter|40|45|03|04|1|Sketch a bookshelf to scale and build a cardboard model.
+Landscape gardener|40|40|3|04|0|Plan a balcony garden around sunlight, water and a budget.
+Automotive technician|41|41|0|14|1|Use a repair manual to diagram how a braking system works.
+Project coordinator|53|53|12|35|0|Build a timeline and risk list for a weekend event.
+Bookkeeper|51|51|1|15|0|Reconcile a fictional month of receipts with a sample ledger.
+Logistics planner|51|51|13|45|1|Plan a delivery route with five stops and two time windows.
+Event planner|50|52|23|34|0|Create a run sheet and backup plan for a small concert.
+Occupational therapist|24|24|2|24|2|Interview a therapist about how they adapt activities for different needs.`.split('\n').map((s,id)=>{let [name,i,k,e,v,t,test]=s.split('|');return {id,name,i,k,e,v,t:+t,test}})
+const $=s=>document.querySelector(s),dlg=$('dialog')
+let a=[],saved=[],step=0,page=0,done=false
+try{({a,saved,step,done}=JSON.parse(localStorage.pathfinder1)||{a,saved,step,done})}catch{}
+function persist(){try{localStorage.pathfinder1=JSON.stringify({a,saved,step,done})}catch{}}
+const label=(q,x)=>Q[q][3][x].split('|')[0], list=(q,str)=>[...str].map(x=>label(q,x)).join(', ')
+function rank(r){
+let fit=(q,str)=>Math.max(0,...a[q].map(x=>str.includes(x)?(q<3&&str[0]!=x?0.7:1):0))
+let parts=[.65*fit(0,r.i)+.35*fit(2,r.i),fit(1,r.k),fit(3,r.e),fit(4,r.v)],w=[35,25,20,20]
+if(a[6][0]<4)w[a[6][0]]+=35
+let gap=Math.max(0,r.t-a[5][0])
+return {...r,parts,gap,score:Math.max(0,Math.round(parts.reduce((sum,x,j)=>sum+x*w[j],0)*100/w.reduce((x,y)=>x+y)-gap*15))}
+}
+const colors=['#f2eafe,#8250ce','#e4efff,#316dcb','#ffebe8,#d95c52','#fff1d8,#bd7413','#dff6ee,#008675','#ecebff,#6259cd']
+function go(n){page=n;render();window.scrollTo(0,0)}
+function render(){
+persist()
+$('.tabs').innerHTML=[done?'Results':'Assessment','Explore careers','Saved'].map((n,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(i)}${n}${i===2&&saved.length?' ('+saved.length+')':''}</button>`).join('')
+let [topic,title,max,opts]=Q[step],ans=a[step]||[]
+$('main').innerHTML=!page&&!done?`<section class=hero>${art}<div class=tag>${icon(9,17)} Career assessment</div><h1>Find your career path</h1><p>Discover careers that fit your interests, strengths,<br class=wide> and the way you like to work.</p></section>
+<section class=panel><div class="row meta"><b>Step ${step+1} of 7 &nbsp; · &nbsp; ${topic}</b><span class=row>${icon(10,16)} ${Math.max(1,Math.ceil((7-step)*.5))} min left</span></div><div class=bar>${Q.map((_,i)=>'<i class="'+(i<=step?'on':'')+'"></i>').join('')}</div>
+<h2>${title}</h2><p>${max===1?'Choose one option.':'Select up to '+max+' options.'}</p>
+<div class=grid>${opts.map((o,i)=>{let [c,d]=colors[i].split(','),[n,m]=o.split('|'),yes=ans.includes(i);return `<button aria-pressed="${yes}" class="choice ${yes?'sel':''}" onclick="pick(${i})"><span class=icon style="background:${c};color:${d}">${icon(3+i,25)}</span><strong>${n}</strong>${m?'<small>'+m+'</small>':''}<span class=tick>${yes?'✓':''}</span></button>`}).join('')}</div>
+<div class="row foot">${step?'<button class=link onclick="step--;go(0)">Back</button>':''}<small id=count aria-live=polite>${ans.length} of ${max} selected</small><button class=primary onclick="next()" ${ans.length?'':'disabled'}>${step===6?'See my matches':'Continue'}</button></div></section>`:
+`<section class=panel><div class="row wrap"><h2>${['Your career matches','Explore careers','Saved careers'][page]}</h2>${done?'<button class=link onclick="done=false;step=0;go(0)">Edit answers</button>':''}</div>
+${!page?`<p>Explore your closest fits first. Scores reflect your choices, not your odds of success.</p><br><div class="row wrap"><label>Prioritize &nbsp;<select onchange="a[6]=[this.selectedIndex];render()">${Q[6][3].map((s,i)=>'<option '+(a[6][0]==i?'selected':'')+'>'+s+'</option>').join('')}</select></label><button class=link onclick="help()">How scores work</button></div>`:page===1?'<input type=search placeholder="Search by career title" aria-label="Search careers" oninput="cards(this.value)">':'<p>Compare your bookmarked paths and try a sample project.</p>'}
+<div class="grid jobs"></div></section>`
+if(page||done)cards()
+}
+function pick(i){let arr=a[step]||=[],max=Q[step][2];if(arr.includes(i))arr=arr.filter(x=>x!==i);else if(max===1)arr=[i];else if(arr.length<max)arr.push(i);else{$('#count').textContent='Deselect one to switch';return}a[step]=arr;render();document.querySelectorAll('.choice')[i].focus({preventScroll:true})}
+function next(){if(step<6)step++;else done=true;go(0)}
+function cards(term=''){
+let items=roles.filter(r=>(page!==2||saved.includes(r.id))&&r.name.toLowerCase().includes(term.trim().toLowerCase()))
+if(done)items=items.map(rank).sort((x,y)=>y.score-x.score)
+$('.jobs').innerHTML=items.map(r=>`<article class=job><button onclick="details(${r.id})"><h3>${r.name}</h3>${done?'<b>'+r.score+'/100 fit</b>':''}<p>${list(0,r.i)}</p><small>${label(5,r.t)}${r.gap?' · Beyond training preference':''}</small></button><button class=save aria-label="Bookmark ${r.name}" aria-pressed="${saved.includes(r.id)}" onclick="bookmark(${r.id})">${icon(2,22,saved.includes(r.id)?'currentColor':'none')}</button></article>`).join('')|| (page===2?'<button class=link onclick="go(1)">Explore careers to save</button>':'No matching titles.')
+}
+function bookmark(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];let term=$('input')?.value;render();if(term){$('input').value=term;cards(term)}}
+function modal(html){dlg.innerHTML=html+'<br><button class=secondary onclick="dlg.close()">Close</button>';dlg.showModal()}
+function details(id){let r=done?rank(roles[id]):roles[id];modal(`<h2>${r.name}</h2>${done?'<b>'+r.score+'/100 fit</b>':''}
+${[0,1,3,4].map((q,i)=>'<p><strong>'+Q[q][0]+(done?' · '+(r.parts[i]===1?'Aligned':r.parts[i]?'Partial fit':'Potential mismatch'):'')+'</strong><br>'+list(q,[r.i,r.k,r.e,r.v][i])+'</p>').join('')}
+<p><strong>Possible training route</strong><br>${label(5,r.t)}. ${r.gap?'This exceeds your preference. ':''}Check local qualifications and licensing.</p>
+<p><strong>Try it this week</strong><br>${r.test}</p><p>Afterward, rate your energy, curiosity and desire to repeat the task. Compare with a second path.</p>
+<button class=primary onclick="bookmark(${id});dlg.close()">${saved.includes(id)?'Remove from saved':'Save career'}</button>`)}
+function help(){modal('<h2>How Pathfinder works</h2><p>Seven questions compare your preferences with 24 hand-written career profiles. This is an exploration tool, not a validated aptitude test.</p><p>Interests carry 35 points, strengths 25, environment 20 and values 20. A chosen priority adds 35 points before normalization to 100. The project choice accounts for 35% of the interest score.</p><p>Each category uses your best overlap. Secondary interests and strengths earn 70% credit. Each training level beyond your preference costs 15 points. Ties are equally ranked.</p><p>Answers and bookmarks stay in this browser when storage is available.</p><button class=link onclick="a=[];done=false;step=0;dlg.close();go(0)">Reset assessment</button>')}
+render()
+</script></html>
